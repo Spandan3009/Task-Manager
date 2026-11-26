@@ -1,0 +1,11 @@
+{
+  "name": "task-manager-app",
+  "version": "1.0.0",
+  "description": "Task manager app for learning JavaScript and TypeScript",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {}
+}
