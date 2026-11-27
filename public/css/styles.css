@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f7f7;
+    color: #222;
+    padding: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ADD TASK CARD */
+
+.add-task-card {
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #f7f7f7;
+}
+
+.add-task-card h2 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.add-task-card label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 8px;
+    color: #444;
+}
+
+.add-task-card input,
+.add-task-card textarea,
+.add-task-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #fafafa;
+}
+
+.add-task-card textarea {
+    resize: none;
+    height: 90px;
+}
+
+.status-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.status-row select {
+    flex: 1;
+}
+
+#addTaskBtn {
+    padding: 12px 18px;
+    background: #4f6df5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#addTaskBtn:hover {
+    background: #3e5ded;
+}
+
+/* STATS */
+
+.stats-container {
+    margin-top: 16px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat-card {
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    padding: 12px;
+    background-color: #f7f7f7;
+}
+
+.stat-card p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+}
+
+/* FILTER SECTION */
+
+.filter-container {
+    margin-top: 16px;
+
+    display: grid;
+    grid-template-columns: 2fr 140px 140px 90px;
+    gap: 10px;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d9d9d9;
+    background: #fafafa;
+}
+
+.filter-container button {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-container button:hover {
+    background: #f2f2f2;
+}
+
+hr {
+    margin: 24px 0;
+    border: none;
+    height: 1px;
+    background: #dddddd;
+}
+
+/* SELECTION */
+
+#selectedCount {
+    margin-bottom: 14px;
+    color: #555;
+}
+
+/* BULK ACTIONS */
+
+.bulk-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bulk-actions button {
+    padding: 10px 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.bulk-actions button:hover {
+    background: #f1f1f1;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    font-weight: 500;
+    padding: 16px 0;
+}
+
+tbody tr {
+    border-top: 1px solid #e5e5e5;
+}
+
+tbody td {
+    padding: 14px 0;
+    vertical-align: top;
+}
+
+.task-title {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.task-description {
+    color: #666;
+    margin-top: 4px;
+}
+
+.completed {
+    color: #4f8f5d;
+}
+
+.pending {
+    color: #666;
+}
+
+.actions a {
+    text-decoration: none;
+    color: #222;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-container {
+        grid-template-columns: 1fr;
+    }
+
+    .status-row {
+        flex-direction: column;
+    }
+
+    .status-row button {
+        width: 100%;
+    }
+}
