@@ -1,61 +1,52 @@
-# Task Manager App
+# Task Manager
 
-A hands-on training project for learning JavaScript and TypeScript. You will build a task management app in three phases, starting with plain HTML/JS and ending with a production-grade TypeScript web app.
+A plain HTML, CSS, and JavaScript task manager backed by an Express 5 API and PostgreSQL.
 
-## Prerequisites
+## Requirements
 
-- [Node.js](https://nodejs.org/) 18 or later (`node -v`)
-- npm (bundled with Node.js)
-- Git and a code editor (VS Code recommended)
+- Node.js 22 or later
+- PostgreSQL
 
-## Project Structure
+## Local setup
 
-```text
-task-manager-app-js/
-├── public/                 # Phase 1: front-end
-│   ├── index.html          # Page markup
-│   ├── css/styles.css      # Styles
-│   └── js/
-│       ├── app.js          # DOM management and event delegation
-│       └── taskService.js  # CRUD operations on in-memory storage
-├── api/                    # Phase 2: created by you
-├── package.json
-└── README.md
-```
+1. Create a PostgreSQL database named `task_app`.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` to your local connection string.
+3. Run the schema against that database, for example:
 
-The files under `public/` are intentionally empty. Filling them in is your assignment.
+   ```sh
+   psql "postgresql://postgres:your_password@localhost:5432/task_app" -f api/db/schema.sql
+   ```
 
-## Phases
+4. Install dependencies and start the app:
 
-### Phase 1: Front-end with in-memory storage
+   ```sh
+   npm install
+   npm start
+   ```
 
-Build the UI in `public/` using plain HTML, CSS and JavaScript only (no frameworks).
+5. Open <http://localhost:3000>. Keep `.env` private; only `.env.example` belongs in version control.
 
-- `index.html`: design the task manager page (task form, task list, filters, etc.).
-- `js/app.js`: DOM rendering and event handling. Use **event delegation** for task list actions (complete, edit, delete).
-- `js/taskService.js`: create, read, update and delete tasks, stored in an in-memory array or object.
+Express serves the frontend and API from the same origin. Task data lives in PostgreSQL, so it remains available after browser reloads and server restarts, and other open tabs can see changes after refreshing.
 
-To run: open `public/index.html` in a browser, or serve it with `npx serve public`.
+## API
 
-### Phase 2: Back-end API
+All task fields are validated by the service. Status values are `pending` and `completed`; the UI displays them as Pending and Completed.
 
-Create an `api/` folder and build an Express app.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/tasks?search=&status=&sort=` | List tasks, optionally filtering title (case-insensitive substring), status, and `newest`/`oldest` order |
+| GET | `/api/tasks/:id` | Get one task |
+| POST | `/api/tasks` | Create from `title`, `description`, and `status` |
+| PATCH | `/api/tasks/:id` | Update one or more of `title`, `description`, and `status` |
+| DELETE | `/api/tasks/:id` | Delete one task |
+| PATCH | `/api/tasks/bulk` | Update selected tasks with `{ "ids": [1, 2], "status": "completed" }` |
+| POST | `/api/tasks/bulk-delete` | Delete selected tasks with `{ "ids": [1, 2] }` |
 
-- Set up Express and an endpoint for each CRUD operation (`GET`, `POST`, `PUT/PATCH`, `DELETE` on `/tasks`).
-- Move the service functions from `taskService.js` into the API.
-- Make the front-end call the API with `fetch`.
-- Build it production-grade: layered structure (routes, controllers, services), input validation, centralized error handling, config via environment variables (`.env`, never committed), logging, and tests.
+Successful requests return 200 (201 for create); invalid input returns 400, missing valid task IDs return 404, and unexpected failures return 500. Bulk operations validate all IDs in one transaction and make no changes if any ID is missing.
 
-### Phase 3: Migrate to TypeScript
+## Additional exercises
 
-Convert the JavaScript app to TypeScript.
-
-- Install the packages (`typescript`, `@types/node`, `@types/express`, `tsx`, etc.).
-- Add a `tsconfig.json`, then migrate file by file (`.js` to `.ts`), adding types and interfaces for tasks and API payloads.
-- Compile to `dist/` (already git-ignored) and run from there.
-
-## Working Guidelines
-
-- Create a feature branch per phase and open a pull request for review.
-- Commit small and often, with meaningful messages.
-- Do not commit `node_modules/`, `.env` or build output.
+- Run `node exercises/promises-demo.js` to compare sequential and parallel waits, `Promise.all` and `Promise.allSettled`, and event-loop callbacks inside an I/O callback.
+- Use DevTools or `curl` to try invalid input, nonexistent IDs, invalid bulk requests, and an unavailable server. Compare JSON HTTP errors with browser/network failures.
+- After a bulk request containing one missing ID fails, query `SELECT id, status FROM tasks;` to confirm no rows were changed.
+- Compare a parameterized query such as `WHERE id = $1` with constructing SQL by concatenating input; explain why placeholders keep values separate from SQL syntax.

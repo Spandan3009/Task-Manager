@@ -22,6 +22,19 @@ h1 {
     font-weight: 700;
 }
 
+#requestMessage {
+    min-height: 1.25em;
+    margin-bottom: 12px;
+}
+
+.request-status {
+    color: #555;
+}
+
+.request-error {
+    color: #b42318;
+}
+
 /* ADD TASK CARD */
 
 .add-task-card {
@@ -211,11 +224,19 @@ tbody td {
     color: #666;
 }
 
-.actions a {
+.actions .task-action {
+    border: 0;
+    padding: 0;
+    background: transparent;
     text-decoration: none;
     color: #222;
     margin-right: 6px;
     cursor: pointer;
+}
+
+.actions .task-action:disabled {
+    cursor: default;
+    opacity: 0.6;
 }
 
 /* RESPONSIVE */
